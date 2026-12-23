@@ -26,7 +26,7 @@ permissions:
 
 jobs:
   classify-changes:
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     outputs:
       lane: ${{ steps.classify.outputs.lane }}
     steps:
@@ -74,7 +74,7 @@ jobs:
   workflow-authoring:
     needs: classify-changes
     if: needs.classify-changes.outputs.lane == 'full'
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     timeout-minutes: 10
     services:
       redis:
@@ -293,7 +293,7 @@ jobs:
   validate-models-snapshot:
     needs: classify-changes
     if: needs.classify-changes.outputs.lane == 'snapshot'
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     steps:
       - name: Checkout
         uses: actions/checkout@v6
@@ -359,7 +359,7 @@ jobs:
   validate-docs:
     needs: classify-changes
     if: needs.classify-changes.outputs.lane == 'docs'
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     defaults:
       run:
         working-directory: packages/docs
@@ -380,7 +380,7 @@ jobs:
   openwork-tests-required:
     needs: [classify-changes, openwork-tests-core, openwork-tests-build, workflow-authoring, validate-models-snapshot, validate-docs]
     if: always()
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     steps:
       - name: Require the selected test lane to pass
         env:

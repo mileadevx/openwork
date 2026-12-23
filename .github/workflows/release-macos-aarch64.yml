@@ -1185,7 +1185,7 @@ jobs:
       needs.verify-release.result == 'success' &&
       needs.prepare-npm.result == 'success' &&
       needs.prepare-npm.outputs.publish_server == 'true'
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     permissions:
       actions: read
       contents: read

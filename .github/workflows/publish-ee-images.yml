@@ -33,7 +33,7 @@ env:
 jobs:
   artifact-version:
     name: Resolve artifact version
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     outputs:
       chart_version: ${{ steps.version.outputs.chart_version }}
       publish: ${{ steps.version.outputs.publish }}
@@ -67,7 +67,7 @@ jobs:
 
   helm-chart:
     name: Validate Helm chart
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     needs: artifact-version
     steps:
       - name: Checkout
@@ -109,7 +109,7 @@ jobs:
 
   ee-images:
     name: Build ${{ matrix.image }}
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     needs: artifact-version
     strategy:
       fail-fast: false
@@ -403,7 +403,7 @@ jobs:
   redeploy-den-gateway:
     needs: [artifact-version, ee-images]
     if: ${{ github.event_name == 'push' && github.ref == 'refs/heads/dev' }}
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     steps:
       - name: Redeploy den-gateway on Render
         shell: bash
