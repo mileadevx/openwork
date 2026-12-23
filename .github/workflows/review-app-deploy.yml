@@ -37,7 +37,7 @@ jobs:
       vars.OPENWORK_REVIEW_URL != '' &&
       vars.OPENWORK_REVIEW_VERCEL_ORG_ID != '' &&
       vars.OPENWORK_REVIEW_VERCEL_PROJECT_ID != ''
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     timeout-minutes: 15
     env:
       VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}

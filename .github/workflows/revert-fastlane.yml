@@ -44,7 +44,7 @@ concurrency:
 jobs:
   verify-and-approve:
     if: startsWith(github.event.pull_request.title, 'Revert "') && !github.event.pull_request.draft && github.event.pull_request.head.repo.full_name == github.repository
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     timeout-minutes: 5
     environment: warden-clearance
     steps:

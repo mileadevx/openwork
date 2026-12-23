@@ -120,7 +120,7 @@ concurrency:
 jobs:
   aur-validate:
     name: Validate AUR package (${{ inputs.arch }}, ${{ inputs.mode }})
-    runs-on: ubuntu-22.04
+    runs-on: [self-hosted, linux, x64]
     container:
       image: archlinux:latest
     env:

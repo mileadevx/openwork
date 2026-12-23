@@ -25,7 +25,7 @@ jobs:
     # is fork-blocked in warden-clearance.yml anyway). Drafts are reviewed too.
     if: >-
       github.event.pull_request.head.repo.full_name == github.repository
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     timeout-minutes: 30
     env:
       WARDEN_MODEL: ${{ secrets.WARDEN_MODEL }}
